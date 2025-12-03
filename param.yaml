@@ -1,0 +1,73 @@
+# Basket assets details
+basket:
+  assets:
+    - name: "TXN"
+      spot: 192.0
+      volatility: 0.319
+      dividend_yield: 0.0273
+      barrier_level: 0.80           # Barrier as fraction of initial spot (80%)
+      barrier_direction: "StrictlyDown" # "StrictlyDown" or "StrictlyUp"
+      weight: 0.25
+    - name: "LMT"
+      spot: 475.0
+      volatility: 0.186
+      dividend_yield: 0.025
+      barrier_level: 0.80
+      barrier_direction: "StrictlyDown"
+      weight: 0.25
+    - name: "CARR"
+      spot: 60.0
+      volatility: 0.296
+      dividend_yield: 0.0126
+      barrier_level: 0.80
+      barrier_direction: "StrictlyDown"
+      weight: 0.25
+    - name: "DE"
+      spot: 305.0
+      volatility: 0.244
+      dividend_yield: 0.0124
+      barrier_level: 0.80
+      barrier_direction: "StrictlyDown"
+      weight: 0.25
+
+# Payoff parameters
+payoff:
+  coupon_rate: 0.141               # Fixed coupon paid if barrier is hit
+  participation: 1.0               # Participation in basket upside if no barrier hit
+  FBHPI: [0.141]                  # Coupon rate vector (can be extended)
+  FBMPI: [1.0]                    # Participation vector for basket payoff
+
+# Averaging periods (days)
+averaging_periods:
+  initial_days: 5                 # Number of days to average for initial price g_i
+  final_days: 5                   # Number of days to average for final price n_i
+
+# Barrier observation settings
+barrier_observation:
+  observation_frequency: "monthly" # Could be 'monthly', 'quarterly', 'custom'
+  custom_observation_dates: []    # List of floats in years if custom, empty otherwise
+
+# Market data
+market:
+  risk_free_rate: 0.045           # Annual risk free rate
+  correlation_matrix:
+    - [1.00, 0.12, 0.39, 0.36]
+    - [0.12, 1.00, 0.20, 0.35]
+    - [0.39, 0.20, 1.00, 0.41]
+    - [0.36, 0.35, 0.41, 1.00]
+
+# Simulation parameters
+simulation:
+  tenor_years: 2
+  n_paths: 100000
+  steps_per_year: 252             # Number of discrete simulation steps per year
+  seed: 42                       # RNG seed for reproducibility
+
+# Greeks calculation parameters
+greeks:
+  bump_size_spot: 0.01            # Spot price bump for delta calculation
+  bump_size_vol: 0.01             # Volatility bump for vega calculation
+  price_range_pct: 0.35           # Range for Greek plot x-axis (% around spot)
+
+
+notional: 10000000  
